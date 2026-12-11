@@ -1,3 +1,4 @@
+import { Team } from "./Team";
 import React,{useState,useEffect,useRef} from "react";
 import {Home} from "./App.jsx";
 import {useChapters} from "./Chapters.jsx";
@@ -9,7 +10,7 @@ const groups=[
   ["Platform",[["/platform","How it works","Align records and compare branch evidence."],["/why-change","The evidence gap","Why a complete ticket can leave a question."],["/trust","Records & permissions","Check ownership, access and QA authority."],["/#teams","Teams","Explore the roles behind the review."]]],
   ["Solutions",[["/solutions","All use cases","Where to start on a coatings line."],["/solutions/shared-circuit-changeovers","Shared circuits","Compare two branches of the same line."],["/solutions/valve-alias-revisions","Valve alias revisions","Find the name that applied at the time."],["/solutions/reviewer-handoffs","Reviewer handoffs","Carry open questions into the next shift."]]],
   ["Resources",[["/resources","Resource library","Cases, guides and evaluation tools."],["/resources/standby-branch","Annotated case","Trace the standby-branch check."],["/resources/pilot-checklist","Pilot checklist","Confirm the evidence and owners."],["/results","Evaluation & feedback","Plan the baseline comparison."],["/pilot","Paid pilot","Replay 35 closed changeovers."],["/#faq","Common questions","Review scope and limitations."]]],
-  ["Company",[["/about","About CoatingCircuit","Our focus in factory quality."],["/about#team","Team","The people behind the research preview."],["/contact","Contact","Product questions and partnerships."],["/request-demo","Guided demo","Plan a walkthrough for your team."],["/sign-in","Sign in","Preview the reviewer workspace."]]]
+  ["Company",[["/about","About CoatingCircuit","Our focus in factory quality."],["/team","Team","The people behind the research preview."],["/contact","Contact","Product questions and partnerships."],["/request-demo","Guided demo","Plan a walkthrough for your team."],["/sign-in","Sign in","Preview the reviewer workspace."]]]
 ];
 const route=location.pathname.replace(/\/+$/,"")||"/";
 function Brand({ compact = false }) {
@@ -47,5 +48,5 @@ export function App(){
    document.title=route==="/"? "CoatingCircuit — Coating-line changeover evidence":(page||"Page not found")+" · CoatingCircuit";
    if(location.hash)document.fonts.ready.then(()=>requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"})));
  },[]);
- return <><a className="skip" href="#content">Skip to content</a><div id="top"/><Header/>{route==="/"?<Home/>:<main className="page-main" id="content"><Page route={route}/></main>}<Footer/></>;
+ return <><a className="skip" href="#content">Skip to content</a><div id="top"/><Header/>{route==="/"?<Home/>:<main className="page-main" id="content">{route==="/team"?<Team standalone/>:<Page route={route}/>}</main>}<Footer/></>;
 }
