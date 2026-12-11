@@ -78,7 +78,7 @@ export function Home() {
       </div></section>
       <section id="about" className="section chocolate about" data-scene><div className="wrap two-col" data-reveal="titles">
         <Intro label="ABOUT COATINGCIRCUIT" title="Built around the question QA has to answer.">We’re focused on how coatings quality teams review changeover evidence, find the records that need follow-up, and make the original sources easier to inspect.</Intro>
-        <div id="company-team" className="team-contact"><Film name="control" alt="Illustrative coatings manufacturing control station" /><h3>Talk with CoatingCircuit</h3><p>Discuss the evidence problem, implementation context, or a batch-system partnership.</p><a className="text-link" href="/contact">Contact the team</a></div>
+        <div id="company-team" className="team-contact"><Film name="control" alt="Illustrative coatings manufacturing control station" /><h3>Talk with CoatingCircuit</h3><p>Discuss the evidence problem, implementation context, or a batch-system partnership.</p><a className="text-link" href="/about#team">Meet the team</a></div>
       </div></section>
       <Library />
       <section id="faq" className="section soft"><div className="wrap two-col"><div><Intro label="FAQ" title="Before you bring a case." /><Film name="detail" alt="" /></div><div className="faqs">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
