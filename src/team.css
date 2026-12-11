@@ -111,3 +111,8 @@
 
 .portfolio-team .portfolio-team-page-link { margin-top: 1.25rem; }
 .portfolio-team-page-link a { color: var(--team-accent); text-decoration: underline; text-underline-offset: .2em; }
+
+.teams-chapter .team-coatingcircuit {
+  margin-top: clamp(28px, 5vw, 64px);
+  padding: clamp(18px, 5vw, 56px);
+}

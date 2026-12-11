@@ -47,6 +47,7 @@ export function Home() {
       <section id="teams" className="section soft teams-chapter"><div className="wrap">
         <Film name="control" alt="Illustrative coating line control room viewed through safety glass" />
         <div className="two-col team-choices" data-reveal="titles"><Intro label="TEAMS" title="Each team works from the same evidence." /><Choices items={roles} label="Choose a review role" /></div>
+        <Team showPageLink />
       </div></section>
       <Camera name="scorecard"><section className="section chocolate"><div className="wrap">
         <Intro label="EVALUATION SCORECARD" title="Measure accuracy and reviewer time on the same cases.">Replay 35 closed changeovers across two circuits. Compare each review against your strongest existing workflow.</Intro>
@@ -85,7 +86,6 @@ export function Home() {
       <section id="faq" className="section soft"><div className="wrap two-col"><div><Intro label="FAQ" title="Before you bring a case." /><Film name="detail" alt="" /></div><div className="faqs">{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
       <section id="pilot-request" className="section intake cream"><div className="wrap two-col"><div><Intro label={<><img src="/media/brand/mark-chocolate.svg" alt="" width="24" height="24" className="intake-mark" />PILOT INTAKE</>} title="Which changeovers would you replay?">Tell us which evidence your team can access and what your QA reviewer needs to establish.</Intro><Film name="entrance" alt="Dusk seen from inside an illustrative coatings factory" /></div><PilotForm /></div></section>
       <section className="closing" data-scene><div className="closing-photo"><Media name="entrance" alt="" /></div><div className="wrap"><h2>Follow the evidence<br />to the right branch.</h2><div><a className="button light" href="/demo">Explore the demo</a><a className="button outline" href="/pilot#request">Request a paid pilot</a></div></div></section>
-      <Team showPageLink />
     </main>
     <dialog ref={feedback} className="feedback-dialog" aria-labelledby="feedback-title">
       <h2 id="feedback-title">Share workflow feedback</h2>
