@@ -1,0 +1,108 @@
+/* The film and the photograph share their last frame, aspect ratio and crop. */
+.liquid-mirror {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+  background: #10212b;
+  pointer-events: none;
+}
+.film-screen[data-entry="landing"] .liquid-mirror {
+  animation: handoff .22s .12s ease-in-out both;
+}
+@keyframes handoff {
+  from { opacity: 1; filter: saturate(1) }
+  to { opacity: 0; filter: saturate(.82) }
+}
+.hero-controls {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.replay-film {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  margin-block: -4px;
+  opacity: .83;
+}
+.replay-film:hover, .replay-film:focus-visible { opacity: 1 }
+.replay-film svg { transition: transform .36s ease }
+.replay-film:hover svg { transform: rotate(-25deg) }
+
+@media (max-width: 660px) {
+  .liquid-mirror { object-position: 50% 50% }
+  [data-entry="symbol"] .liquid-mirror, [data-entry="landing"] .liquid-mirror {
+    object-position: 54% 50%;
+    transition: object-position .84s cubic-bezier(.3,0,.2,1);
+  }
+  .hero-controls { justify-self: end; gap: 5px }
+}
+
+/* Keep navigation out of the reflection. Draw only the mark while the room resolves. */
+body:has([data-entry="liquid"]) .global-head,
+body:has([data-entry="symbol"]) .global-head > :not(.brand),
+[data-entry="liquid"] .hero-layout, [data-entry="symbol"] .hero-layout {
+  visibility: hidden;
+  pointer-events: none;
+}
+:is([data-entry="liquid"], [data-entry="symbol"]) .hero-shade { opacity: 0 }
+body:has([data-entry="symbol"]) .global-head { pointer-events: none }
+body:has([data-entry="symbol"]) .global-head::before { opacity: 0 }
+@property --arc {
+  syntax: "<angle>";
+  initial-value: 360deg;
+  inherits: false;
+}
+body:has([data-entry="symbol"]) .global-head .brand picture {
+  clip-path: inset(0 86.2% 0 0);
+  mask-image: conic-gradient(from 122deg at 6.9% 49%, black var(--arc), transparent var(--arc));
+  animation: trace-mark .69s cubic-bezier(.37,0,.19,1) both;
+}
+@keyframes trace-mark {
+  from { --arc: 0deg; opacity: 0 }
+  24% { opacity: 1 }
+  to { --arc: 360deg; opacity: 1 }
+}
+body:has([data-entry="landing"], [data-entry="arrived"]) .global-head .brand picture {
+  animation: wordmark-in .7s .16s cubic-bezier(.24,.78,.22,1) backwards;
+}
+@keyframes wordmark-in {
+  from { clip-path: inset(0 86.2% 0 0) }
+  to { clip-path: inset(0) }
+}
+@media (max-width: 345px) {
+  body:has([data-entry="symbol"]) .global-head .brand picture {
+    clip-path: none;
+    mask-image: conic-gradient(from 122deg, black var(--arc), transparent var(--arc));
+  }
+  body:has([data-entry="landing"], [data-entry="arrived"]) .global-head .brand picture {
+    animation: none;
+  }
+}
+
+:is([data-entry="landing"], [data-entry="arrived"]) .hero-shade {
+  animation: shade-in .78s ease-out backwards;
+}
+@keyframes shade-in { from { opacity: 0 } to { opacity: 1 } }
+body:has([data-entry="landing"], [data-entry="arrived"]) .global-head > :not(.brand),
+:is([data-entry="landing"], [data-entry="arrived"]) :is(.hero-copy > *, .hero-case) {
+  animation: settle-in .77s cubic-bezier(.2,.71,.24,1) var(--delay,.35s) backwards;
+}
+@keyframes settle-in {
+  from { opacity: 0; transform: translate3d(0,18px,0) }
+  to { opacity: 1; transform: translate3d(0,0,0) }
+}
+.factory-scene .hero-copy h1 { --delay: .4s }
+.factory-scene .hero-copy p { --delay: .52s }
+.factory-scene .hero-copy .button, .global-head .header-cta { --delay: .63s }
+.factory-scene .hero-case { --delay: .72s }
+@media (prefers-reduced-motion: reduce) {
+  .liquid-mirror { display: none }
+  .replay-film svg { transition: none }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.DS_Store
+*.new
+qa/
+qa-*.jpg
+design-qa.md
+AGENTS.md
+*.log
