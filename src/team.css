@@ -85,12 +85,12 @@
 
 .team-coatingcircuit {
   --team-ink: #fff3e6;
-  --team-bg: #293137;
-  --team-card: #374148;
-  --team-rule: #6b7984;
+  --team-bg: linear-gradient(115deg, #30251e, #4c3428 60%, #34251e);
+  --team-card: #392b22;
+  --team-rule: #846853;
   --team-accent: #f2c99f;
   --team-muted: #e7d8c9;
-  --team-aspect: 4 / 5;
+  --team-aspect: 1 / 1;
   --team-gap: 1px;
 }
 .team-coatingcircuit .portfolio-team-profiles { border: 1px solid var(--team-rule); }
@@ -99,7 +99,7 @@
 .team-coatingcircuit .portfolio-team-copy { border-top: 3px solid #8e7865; }
 @media(hover: hover) {
   .team-coatingcircuit .portfolio-team-profile:hover {
-    background: #46535b;
+    background: #533e2e;
     box-shadow: inset 0 -4px 0 #c99b74;
   }
   .team-coatingcircuit .portfolio-team-profile:hover img { filter: saturate(1.05); }
